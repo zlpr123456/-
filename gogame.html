@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五子棋</title>
+    <style>
+        /* 基本样式 */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* 五子棋游戏容器 */
+        .go-game {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        /* 游戏标题 */
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .game-header h2 {
+            margin: 0;
+            color: #333;
+        }
+
+        /* 按钮样式 */
+        .btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #45a049;
+        }
+
+        .btn-close-game {
+            background-color: #f44336;
+            padding: 5px 10px;
+            font-size: 18px;
+        }
+
+        .btn-close-game:hover {
+            background-color: #da190b;
+        }
+
+        /* 游戏信息 */
+        .game-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+        }
+
+        /* 棋盘容器 */
+        .board-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        /* 棋盘 */
+        .board {
+            display: grid;
+            grid-template-columns: repeat(15, 40px);
+            grid-template-rows: repeat(15, 40px);
+            gap: 0;
+            background-color: #f4d03f;
+            padding: 20px;
+            border-radius: 4px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 棋盘格子 */
+        .board div {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #b8860b;
+            position: relative;
+            cursor: pointer;
+        }
+
+        /* 棋子 */
+        .stone {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 黑棋 */
+        .stone.black {
+            background-color: #000;
+        }
+
+        /* 白棋 */
+        .stone.white {
+            background-color: #fff;
+            border: 1px solid #ddd;
+        }
+
+        /* 游戏控制 */
+        .game-controls {
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="go-game">
+        <div class="game-header">
+            <h2>五子棋</h2>
+            <button class="btn btn-close-game" id="closeGame">×</button>
+        </div>
+        <div class="game-info">
+            <div id="currentPlayer">当前玩家: 黑方</div>
+            <div id="gameStatus">游戏进行中</div>
+        </div>
+        <div class="board-container">
+            <div id="board" class="board"></div>
+        </div>
+        <div class="game-controls">
+            <button class="btn btn-restart" id="restartGame">重新开始</button>
+        </div>
+    </div>
+    
+    <script src="gogame.js"></script>
+</body>
+</html>

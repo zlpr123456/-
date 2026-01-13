@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>计算器</title>
+    <link rel="stylesheet" href="calculator.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="calculator">
+            <div class="display">
+                <div class="previous-operand"></div>
+                <div class="current-operand">0</div>
+            </div>
+            <div class="buttons">
+                <button class="btn btn-clear" data-action="clear">C</button>
+                <button class="btn btn-delete" data-action="delete">DEL</button>
+                <button class="btn btn-history-toggle" data-action="toggle-history">HIST</button>
+                <button class="btn btn-clear-history" data-action="clear-history">CLR</button>
+                
+                <button class="btn btn-number" data-number="7">7</button>
+                <button class="btn btn-number" data-number="8">8</button>
+                <button class="btn btn-number" data-number="9">9</button>
+                <button class="btn btn-operator" data-action="operator" data-value="/">÷</button>
+                
+                <button class="btn btn-number" data-number="4">4</button>
+                <button class="btn btn-number" data-number="5">5</button>
+                <button class="btn btn-number" data-number="6">6</button>
+                <button class="btn btn-operator" data-action="operator" data-value="*">×</button>
+                
+                <button class="btn btn-number" data-number="1">1</button>
+                <button class="btn btn-number" data-number="2">2</button>
+                <button class="btn btn-number" data-number="3">3</button>
+                <button class="btn btn-operator" data-action="operator" data-value="-">-</button>
+                
+                <button class="btn btn-number btn-zero" data-number="0">0</button>
+                <button class="btn btn-number" data-action="decimal">.</button>
+                <button class="btn btn-operator" data-action="operator" data-value="+">+</button>
+                <button class="btn btn-equals" data-action="equals">=</button>
+            </div>
+        </div>
+        <div class="history-panel">
+            <div class="history-header">
+                <h3>历史记录</h3>
+                <button class="btn btn-close-history" data-action="toggle-history">×</button>
+            </div>
+            <div class="history-list" id="historyList">
+                <!-- 历史记录将在这里动态生成 -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- 五子棋游戏容器 -->
+    <div id="goGame" class="go-game-container">
+        <div class="go-game">
+            <div class="game-header">
+                <h2>五子棋</h2>
+                <button class="btn btn-close-game" id="closeGame">×</button>
+            </div>
+            <div class="game-info">
+                <div id="currentPlayer">当前玩家: 黑方</div>
+                <div id="gameStatus">游戏进行中</div>
+            </div>
+            <div class="board-container">
+                <div id="board" class="board"></div>
+            </div>
+            <div class="game-controls">
+                <button class="btn btn-restart" id="restartGame">重新开始</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="calculator.js"></script>
+    <script src="gogame.js"></script>
+</body>
+</html>
